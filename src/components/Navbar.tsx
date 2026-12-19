@@ -1,6 +1,8 @@
 "use client";
 
+import { AnimatePresence, m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { EASE_SMOOTH } from "@/components/MotionPrimitives";
 
 interface NavItem {
   id: string;
@@ -86,22 +88,46 @@ export function Navbar() {
           </span>
         </a>
 
-        <ul className="hidden items-center md:flex md:gap-3.5 lg:gap-6">
+        <ul className="hidden items-center md:flex md:gap-2 lg:gap-4">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
-              <li key={item.id}>
+              <li key={item.id} className="relative">
                 <a
                   href={`#${item.id}`}
                   onClick={() => handleNavClick(item.id)}
                   aria-current={isActive ? "location" : undefined}
-                  className={`whitespace-nowrap rounded-sm text-[13px] transition-colors duration-[180ms] ease-[var(--motion-ease)] lg:text-[14px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-cyan ${
+                  className={`relative inline-flex items-center whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] transition-colors duration-[180ms] ease-[var(--motion-ease)] lg:text-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan ${
                     isActive
                       ? "font-semibold text-text-primary"
                       : "font-normal text-text-secondary hover:text-text-primary"
                   }`}
                 >
-                  {item.label}
+                  {isActive && (
+                    <m.span
+                      layoutId="nav-active-pill"
+                      aria-hidden="true"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 34,
+                      }}
+                      className="absolute inset-0 rounded-full border border-[var(--color-border-cyan-subtle)] bg-badge-bg"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
+                  {isActive && (
+                    <m.span
+                      layoutId="nav-active-underline"
+                      aria-hidden="true"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 34,
+                      }}
+                      className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-accent-cyan"
+                    />
+                  )}
                 </a>
               </li>
             );
@@ -151,40 +177,56 @@ export function Navbar() {
         </button>
       </nav>
 
-      {menuOpen && (
-        <div
-          id="mobile-nav-menu"
-          className="animate-drawer-enter border-t border-border-subtle bg-surface-1/95 px-5 py-4 backdrop-blur-md md:hidden"
-        >
-          <ul className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeId === item.id;
-              return (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    onClick={() => handleNavClick(item.id)}
-                    aria-current={isActive ? "location" : undefined}
-                    className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-[14px] transition-colors duration-[180ms] ease-[var(--motion-ease)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan ${
-                      isActive
-                        ? "bg-badge-bg font-semibold text-accent-cyan"
-                        : "font-normal text-text-secondary hover:bg-surface-2 hover:text-text-primary"
-                    }`}
+      <AnimatePresence>
+        {menuOpen && (
+          <m.div
+            key="mobile-nav-menu"
+            id="mobile-nav-menu"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: EASE_SMOOTH }}
+            className="border-t border-border-subtle bg-surface-1/95 px-5 py-4 backdrop-blur-md md:hidden"
+          >
+            <ul className="flex flex-col gap-1">
+              {NAV_ITEMS.map((item, index) => {
+                const isActive = activeId === item.id;
+                return (
+                  <m.li
+                    key={item.id}
+                    initial={{ opacity: 0, x: -6 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      duration: 0.18,
+                      delay: index * 0.025,
+                      ease: EASE_SMOOTH,
+                    }}
                   >
-                    <span>{item.label}</span>
-                    {isActive && (
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-accent-cyan"
-                      />
-                    )}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
+                    <a
+                      href={`#${item.id}`}
+                      onClick={() => handleNavClick(item.id)}
+                      aria-current={isActive ? "location" : undefined}
+                      className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-[14px] transition-colors duration-[180ms] ease-[var(--motion-ease)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan ${
+                        isActive
+                          ? "bg-badge-bg font-semibold text-accent-cyan"
+                          : "font-normal text-text-secondary hover:bg-surface-2 hover:text-text-primary"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 rounded-full bg-accent-cyan"
+                        />
+                      )}
+                    </a>
+                  </m.li>
+                );
+              })}
+            </ul>
+          </m.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

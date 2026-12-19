@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Ubuntu_Sans_Mono } from "next/font/google";
+import { MotionProvider } from "@/components/MotionProvider";
+import { ScrollProgressBar } from "@/components/MotionPrimitives";
 import "./globals.css";
 
 const inter = Inter({
@@ -67,7 +69,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${ubuntuSansMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg-canvas text-text-primary font-sans">
-        {children}
+        <MotionProvider>
+          <ScrollProgressBar />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

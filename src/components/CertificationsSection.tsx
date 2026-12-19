@@ -1,4 +1,8 @@
+"use client";
+
+import { m } from "motion/react";
 import Image from "next/image";
+import { EASE_SMOOTH, SectionReveal } from "@/components/MotionPrimitives";
 import type { CertificationItem } from "@/data/cv";
 
 interface CertificationsSectionProps {
@@ -13,19 +17,27 @@ export function CertificationsSection({
       id="certifications"
       className="scroll-mt-24 flex flex-col gap-4 md:gap-6"
     >
-      <div className="flex flex-col gap-1">
+      <SectionReveal className="flex flex-col gap-1">
         <p className="font-mono text-[12px] font-semibold uppercase text-accent-cyan">
           04 // VERIFIED CREDENTIALS
         </p>
         <h2 className="text-[24px] font-semibold leading-tight text-text-primary">
           Training &amp; Certifications
         </h2>
-      </div>
+      </SectionReveal>
 
       <div className="flex flex-col gap-4 md:gap-3">
-        {certifications.map((cert) => (
-          <article
+        {certifications.map((cert, index) => (
+          <m.article
             key={cert.title}
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{
+              duration: 0.38,
+              delay: index * 0.05,
+              ease: EASE_SMOOTH,
+            }}
             className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-surface-1 p-4 transition-colors duration-[180ms] ease-[var(--motion-ease)] hover:border-[var(--color-border-cyan-subtle)] md:flex-row md:items-center md:justify-between md:gap-4 md:px-5 md:py-4"
           >
             <div className="flex items-center gap-3 md:min-w-0 md:flex-1 md:gap-4">
@@ -75,7 +87,7 @@ export function CertificationsSection({
                 Program Completed
               </span>
             )}
-          </article>
+          </m.article>
         ))}
       </div>
     </section>

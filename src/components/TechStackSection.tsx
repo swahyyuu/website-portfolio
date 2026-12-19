@@ -1,7 +1,9 @@
 "use client";
 
+import { m } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { SectionReveal } from "@/components/MotionPrimitives";
 import type { SkillCategory } from "@/data/cv";
 
 interface TechStackSectionProps {
@@ -164,60 +166,78 @@ export function TechStackSection({ categories }: TechStackSectionProps) {
       id="tech-stack"
       className="scroll-mt-24 flex flex-col gap-4 md:gap-6"
     >
-      <div className="flex flex-col gap-1">
-        <p className="font-mono text-[12px] font-semibold uppercase text-accent-cyan">
-          02 // INFRASTRUCTURE MATRIX
-        </p>
-        <h2 className="text-[24px] font-semibold leading-tight text-text-primary">
-          Tech Stack &amp; Skills
-        </h2>
-      </div>
+      <SectionReveal className="flex flex-col gap-4 md:gap-6">
+        <div className="flex flex-col gap-1">
+          <p className="font-mono text-[12px] font-semibold uppercase text-accent-cyan">
+            02 // INFRASTRUCTURE MATRIX
+          </p>
+          <h2 className="text-[24px] font-semibold leading-tight text-text-primary">
+            Tech Stack &amp; Skills
+          </h2>
+        </div>
 
-      <div className="flex flex-wrap items-center gap-2 md:gap-3">
-        <button
-          type="button"
-          onClick={() => handleCategoryClick(null)}
-          aria-pressed={isAllActive}
-          className={`inline-flex h-9 items-center gap-2 rounded-full border px-4 font-mono text-[12px] transition-[background-color,border-color,color,transform] duration-[180ms] ease-[var(--motion-ease)] active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan ${
-            isAllActive
-              ? "border-[var(--color-border-cyan-active)] bg-badge-bg font-semibold text-accent-cyan"
-              : "border-border-subtle bg-surface-2 font-normal text-text-secondary hover:border-[var(--color-border-cyan-subtle)] hover:text-text-primary"
-          }`}
-        >
-          {isAllActive && (
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-accent-cyan"
-            />
-          )}
-          <span>All</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 md:gap-3">
+          <button
+            type="button"
+            onClick={() => handleCategoryClick(null)}
+            aria-pressed={isAllActive}
+            className={`relative inline-flex h-9 items-center gap-2 rounded-full border px-4 font-mono text-[12px] transition-[border-color,color,transform] duration-[180ms] ease-[var(--motion-ease)] active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan ${
+              isAllActive
+                ? "border-transparent font-semibold text-accent-cyan"
+                : "border-border-subtle bg-surface-2 font-normal text-text-secondary hover:border-[var(--color-border-cyan-subtle)] hover:text-text-primary"
+            }`}
+          >
+            {isAllActive && (
+              <m.span
+                layoutId="skill-category-active"
+                aria-hidden="true"
+                transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                className="absolute inset-0 rounded-full border border-[var(--color-border-cyan-active)] bg-badge-bg"
+              />
+            )}
+            {isAllActive && (
+              <span
+                aria-hidden="true"
+                className="relative z-10 h-2 w-2 rounded-full bg-accent-cyan"
+              />
+            )}
+            <span className="relative z-10">All</span>
+          </button>
 
-        {categories.map((category) => {
-          const isActive = activeCategoryId === category.id;
-          return (
-            <button
-              key={category.id}
-              type="button"
-              onClick={() => handleCategoryClick(category.id)}
-              aria-pressed={isActive}
-              className={`inline-flex h-9 items-center gap-2 rounded-full border px-4 font-mono text-[12px] transition-[background-color,border-color,color,transform] duration-[180ms] ease-[var(--motion-ease)] active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan ${
-                isActive
-                  ? "border-[var(--color-border-cyan-active)] bg-badge-bg font-semibold text-accent-cyan"
-                  : "border-border-subtle bg-surface-2 font-normal text-text-secondary hover:border-[var(--color-border-cyan-subtle)] hover:text-text-primary"
-              }`}
-            >
-              {isActive && (
-                <span
-                  aria-hidden="true"
-                  className="h-2 w-2 rounded-full bg-accent-cyan"
-                />
-              )}
-              <span>{category.name}</span>
-            </button>
-          );
-        })}
-      </div>
+          {categories.map((category) => {
+            const isActive = activeCategoryId === category.id;
+            return (
+              <button
+                key={category.id}
+                type="button"
+                onClick={() => handleCategoryClick(category.id)}
+                aria-pressed={isActive}
+                className={`relative inline-flex h-9 items-center gap-2 rounded-full border px-4 font-mono text-[12px] transition-[border-color,color,transform] duration-[180ms] ease-[var(--motion-ease)] active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan ${
+                  isActive
+                    ? "border-transparent font-semibold text-accent-cyan"
+                    : "border-border-subtle bg-surface-2 font-normal text-text-secondary hover:border-[var(--color-border-cyan-subtle)] hover:text-text-primary"
+                }`}
+              >
+                {isActive && (
+                  <m.span
+                    layoutId="skill-category-active"
+                    aria-hidden="true"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-full border border-[var(--color-border-cyan-active)] bg-badge-bg"
+                  />
+                )}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="relative z-10 h-2 w-2 rounded-full bg-accent-cyan"
+                  />
+                )}
+                <span className="relative z-10">{category.name}</span>
+              </button>
+            );
+          })}
+        </div>
+      </SectionReveal>
 
       <div className="flex flex-col gap-4">
         <div className="relative flex min-h-8 items-center justify-center gap-2 md:min-h-0">

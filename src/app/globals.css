@@ -117,28 +117,6 @@ body {
   color: var(--color-text-primary);
 }
 
-@keyframes badge-enter {
-  from {
-    opacity: 0;
-    transform: translate3d(0, -12px, 0) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-@keyframes drawer-enter {
-  from {
-    opacity: 0;
-    transform: translate3d(0, -6px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
 @keyframes skill-card-enter {
   from {
     opacity: 0;
@@ -150,14 +128,6 @@ body {
   }
 }
 
-.animate-badge-enter {
-  animation: badge-enter 0.55s var(--motion-ease-smooth) both;
-}
-
-.animate-drawer-enter {
-  animation: drawer-enter var(--motion-fast) var(--motion-ease) both;
-}
-
 .animate-skill-card {
   animation: skill-card-enter 220ms var(--motion-ease-smooth) backwards;
 }
@@ -167,8 +137,6 @@ body {
     scroll-behavior: auto;
   }
 
-  .animate-badge-enter,
-  .animate-drawer-enter,
   .animate-skill-card {
     animation: none;
   }

@@ -1,3 +1,11 @@
+"use client";
+
+import { m } from "motion/react";
+import {
+  EASE_SMOOTH,
+  SectionReveal,
+  Tilt3DCard,
+} from "@/components/MotionPrimitives";
 import type { ProjectItem } from "@/data/cv";
 
 interface ProjectsSectionProps {
@@ -39,17 +47,20 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
       id="projects"
       className="scroll-mt-24 flex flex-col gap-4 md:gap-6"
     >
-      <div className="flex flex-col gap-1">
+      <SectionReveal className="flex flex-col gap-1">
         <p className="font-mono text-[12px] font-semibold uppercase text-accent-cyan">
           03 // PRODUCTION &amp; LAB WORK
         </p>
         <h2 className="text-[24px] font-semibold leading-tight text-text-primary">
           Projects
         </h2>
-      </div>
+      </SectionReveal>
 
-      {/* Desktop 4-column table */}
-      <div className="hidden overflow-hidden rounded-xl border border-border-subtle bg-surface-1 md:block">
+      {/* Desktop 4-column table (flat rows with hover highlights) */}
+      <SectionReveal
+        delay={0.05}
+        className="hidden overflow-hidden rounded-xl border border-border-subtle bg-surface-1 md:block"
+      >
         <table className="w-full border-collapse text-left">
           <thead>
             <tr className="border-b border-border-subtle bg-surface-2">
@@ -80,10 +91,18 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             </tr>
           </thead>
           <tbody>
-            {projects.map((project) => (
-              <tr
+            {projects.map((project, index) => (
+              <m.tr
                 key={project.title}
-                className="border-b border-border-subtle transition-colors duration-[180ms] ease-[var(--motion-ease)] last:border-b-0 hover:bg-surface-hover/40"
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{
+                  duration: 0.36,
+                  delay: index * 0.05,
+                  ease: EASE_SMOOTH,
+                }}
+                className="border-b border-border-subtle transition-colors duration-[180ms] ease-[var(--motion-ease)] last:border-b-0 hover:bg-surface-hover/50"
               >
                 <td className="px-6 py-6 align-middle text-[17px] font-semibold leading-snug text-text-primary">
                   {project.title}
@@ -97,28 +116,42 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                 <td className="px-6 py-6 align-middle">
                   <RepoLink project={project} />
                 </td>
-              </tr>
+              </m.tr>
             ))}
           </tbody>
         </table>
-      </div>
+      </SectionReveal>
 
       {/* Mobile stacked project cards */}
       <div className="flex flex-col gap-4 md:hidden">
-        {projects.map((project) => (
-          <article
+        {projects.map((project, index) => (
+          <m.div
             key={project.title}
-            className="flex flex-col gap-3.5 rounded-xl border border-border-subtle bg-surface-1 p-5"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{
+              duration: 0.38,
+              delay: index * 0.05,
+              ease: EASE_SMOOTH,
+            }}
           >
-            <h3 className="text-[17px] font-semibold leading-snug text-text-primary">
-              {project.title}
-            </h3>
-            <p className="text-[15px] font-normal leading-relaxed text-text-secondary">
-              {project.description}
-            </p>
-            <TechStackPills items={project.techStack} />
-            <RepoLink project={project} />
-          </article>
+            <Tilt3DCard
+              maxTilt={6}
+              innerClassName="rounded-xl border border-border-subtle bg-surface-1 p-5"
+            >
+              <article className="flex flex-col gap-3.5">
+                <h3 className="text-[17px] font-semibold leading-snug text-text-primary">
+                  {project.title}
+                </h3>
+                <p className="text-[15px] font-normal leading-relaxed text-text-secondary">
+                  {project.description}
+                </p>
+                <TechStackPills items={project.techStack} />
+                <RepoLink project={project} />
+              </article>
+            </Tilt3DCard>
+          </m.div>
         ))}
       </div>
     </section>
